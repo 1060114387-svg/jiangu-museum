@@ -1,0 +1,45 @@
+spring:
+  profiles:
+    default: demo
+  sql.init.mode: always
+  data.redis.repositories.enabled: false
+  jackson.default-property-inclusion: non_null
+  mvc.log-request-details: false
+server:
+  port: ${PORT:8080}
+  error.include-message: never
+mybatis-plus:
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+museum:
+  seed: ${SEED_DATA:false}
+  secret: ${JWT_SECRET:}
+  password: ${ADMIN_PASSWORD:}
+---
+spring:
+  config.activate.on-profile: demo
+  datasource:
+    url: jdbc:h2:file:./data/museum;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+  cache.type: simple
+server.address: 127.0.0.1
+museum:
+  seed: true
+  password: ${ADMIN_PASSWORD:Guan@2026!}
+---
+spring:
+  config.activate.on-profile: prod
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:mysql}:3306/${MYSQL_DATABASE:museum}?characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${MYSQL_USER:museum}
+    password: ${MYSQL_PASSWORD}
+  data.redis:
+    host: ${REDIS_HOST:redis}
+    password: ${REDIS_PASSWORD}
+    timeout: 2s
+  cache.type: redis
+museum:
+  secret: ${JWT_SECRET}
+  password: ${ADMIN_PASSWORD}

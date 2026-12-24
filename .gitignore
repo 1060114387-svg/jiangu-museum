@@ -1,0 +1,12 @@
+.local/
+node_modules/
+dist/
+target/
+data/
+.env
+*.log
+.idea/
+*.iml
+release/
+*.zip
+runtime/
